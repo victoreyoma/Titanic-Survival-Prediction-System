@@ -1,0 +1,6 @@
+Name: Eyoma Victor
+Matric Number: 21CG029852
+Machine Learning Algorithm Used: Random Forest Classifier
+Model persistence method used: Pickle
+Live URL of the hosted application: [Insert Render URL here]
+GitHub repository link: [Insert GitHub URL here]

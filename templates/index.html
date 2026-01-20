@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanic Survival Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Titanic Survival Prediction</h1>
+    <p>Enter passenger details to predict survival.</p>
+    
+    <form method="POST">
+        <div class="form-group">
+            <label>Passenger Class</label>
+            <select name="Pclass" required>
+                <option value="1">1st Class (Upper)</option>
+                <option value="2">2nd Class (Middle)</option>
+                <option value="3" selected>3rd Class (Lower)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Gender</label>
+            <select name="Sex" required>
+                <option value="0">Male</option>
+                <option value="1">Female</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Age</label>
+            <input type="number" name="Age" min="0" max="100" step="0.5" placeholder="e.g. 29" required>
+        </div>
+
+        <div class="form-group">
+            <label>Number of Siblings/Spouses Aboard</label>
+            <input type="number" name="SibSp" min="0" max="10" value="0" required>
+        </div>
+
+        <div class="form-group">
+            <label>Ticket Fare (£)</label>
+            <input type="number" name="Fare" min="0" step="0.01" placeholder="e.g. 32.50" required>
+        </div>
+
+        <button type="submit">Predict Survival</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result {{ result_class }}">
+        Prediction: {{ prediction }}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
